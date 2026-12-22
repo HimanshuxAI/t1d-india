@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || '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';
+const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY ?? '';
 const NVIDIA_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 
 export async function POST(req: NextRequest) {
+  if (!NVIDIA_API_KEY) {
+    return NextResponse.json(
+      { success: false, error: 'NVIDIA_API_KEY is not configured' },
+      { status: 503 }
+    );
+  }
   try {
     let base64Image = '';
     let mimeType = 'image/jpeg';
